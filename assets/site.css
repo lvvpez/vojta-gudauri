@@ -175,3 +175,4 @@ a{color:var(--teal)}
 .site-footer .brand span{font-size:2rem}
 .fbottom{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
 .sticky-book .price{font-family:var(--serif)}
+.fcredit{margin:14px 0 0;font:500 11px/1.5 var(--mono);letter-spacing:.02em;opacity:.6}
