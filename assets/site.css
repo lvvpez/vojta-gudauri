@@ -176,3 +176,7 @@ a{color:var(--teal)}
 .fbottom{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
 .sticky-book .price{font-family:var(--serif)}
 .fcredit{margin:14px 0 0;font:500 11px/1.5 var(--mono);letter-spacing:.02em;opacity:.6}
+.hero.poster::after{background:linear-gradient(180deg,rgba(26,30,36,.72) 0%,rgba(26,30,36,.48) 30%,rgba(26,30,36,.45) 55%,rgba(26,30,36,.9) 100%)}
+.hero.poster .eyebrow,.hero.poster .proof b{color:#fff}
+.hero.poster .proof li{color:rgba(255,255,255,.9)}
+.hero.poster .eyebrow,.hero.poster .proof{text-shadow:0 1px 10px rgba(10,12,20,.6)}
