@@ -228,7 +228,7 @@
       var rj = journee.getBoundingClientRect(), rc = cadran.getBoundingClientRect(), rp = pied.getBoundingClientRect(), nuit = rj.bottom > 0, o, h, s, nd, tilt = 0, zoom = 0, nomV = 1, dam = [0, 0, 1, 0], blanc = 0, foot = 0, q;
       if (nuit) {
         /* —— l'ouverture, puis la nuit qui passe —— */
-        var c = lim(-rj.top / Math.max(1, rj.height - H), 0, 1); ps += (c - ps) * (Math.abs(c - ps) > .3 ? 1 : 1 - Math.pow(.02, dt * 2.2)); if (Math.abs(c - ps) < .0002) ps = c; q = ps < .7915 ? ps * .8275 : .655 + (ps - .7915) * 1.6547;
+        var c = lim(-rj.top / Math.max(1, rj.height - H), 0, 1); ps += (c - ps) * (Math.abs(c - ps) > .5 ? 1 : 1 - Math.pow(.02, dt * 2.2)); if (Math.abs(c - ps) < .0002) ps = c; q = ps < .218 ? ps * 1.3761 : ps < .413 ? .30 + (ps - .218) * 1.0256 : ps < .631 ? .50 + (ps - .413) * .7110 : .655 + (ps - .631) * .9350;
         o = A; var ou = lim(t / 3.3, 0, 1), eo = 1 - Math.pow(1 - ou, 2.1), leve = 1 - Math.pow(1 - lim((t - .25) / 1.55, 0, 1), 3.2);
         h = 10.6 + 7.15 * mix(ou * ou * (3 - 2 * ou), eo, .55); zoom = .11 * Math.pow(1 - lim(t / 3.6, 0, 1), 3); nd = (1 - leve) * (o.fs * 1.25);
         if (q > .012) { var e = [[.012, 17.75], [.10, 18.15], [.22, 19.1], [.33, 21], [.655, 28.6], [.765, 30], [.87, 31], [1, 32]], i = 0; while (i < e.length - 2 && q > e[i + 1][0]) i++; h = Math.min(h, 17.75) + (mix(e[i][1], e[i + 1][1], lim((q - e[i][0]) / (e[i + 1][0] - e[i][0]), 0, 1)) - 17.75); }

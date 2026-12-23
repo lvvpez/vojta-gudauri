@@ -18,7 +18,7 @@ html.pret{background:#6fb0ec}.pret body.page{background:var(--neige)}
 .pret .accueil .tete{position:absolute;inset:0 0 auto;background:none}
 
 /* la journée : un écran collé, la nuit passe avec le doigt */
-.pret .journee{height:464svh;position:relative}
+.pret .journee{height:306svh;position:relative}
 .pret .colle{display:block;position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
 .pret .ciel{position:absolute;inset:0;height:auto;min-height:0;background:none}
 .pret .ciel .photo,.pret .nom{opacity:0}
@@ -80,7 +80,7 @@ html.pret{background:#6fb0ec}.pret body.page{background:var(--neige)}
 .av{opacity:0;transform:translateY(34px)}.la{opacity:1;transform:none;transition:opacity .8s var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 
 @media(max-width:760px){
-.pret .journee{height:431svh}
+.pret .journee{height:300svh}
 .pret .colle{min-height:520px}
 .pret .ciel .w{position:absolute;left:0;right:0;bottom:0;height:auto;padding:0 0 max(20px,env(safe-area-inset-bottom));display:block}
 .pret .ciel h1{margin:0}
