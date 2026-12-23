@@ -221,6 +221,8 @@
     function part() { mesure(); if (!t0) { t0 = performance.now(); der = t0; } lance(); }
     function bez(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
     function va(o, z, k, x, y) { return [W / 2 + (o[0] - W / 2) * (1 + z * k) + (x || 0), H * .40 + (o[1] - H * .40) * (1 + z * k) + (y || 0), o[2] * (1 + z * k), o[3] * (1 + z * k)]; }
+    /* l'ouverture s'arrête en plein jour (ordre de Loïc, 22/12) ; le soir ne passe qu'au défilement */
+    var JOUR = 15.6, ARRET = .874;
     function boucle(now) {
       if (!vus.size || document.hidden || !pret) { marche = false; return; } requestAnimationFrame(boucle);
       if (p.lent && now - der < 160) return; var dt = Math.min(.17, (now - der) / 1000); der = now;
@@ -230,12 +232,12 @@
         /* —— l'ouverture, puis la nuit qui passe —— */
         var c = lim(-rj.top / Math.max(1, rj.height - H), 0, 1); ps += (c - ps) * (Math.abs(c - ps) > .5 ? 1 : 1 - Math.pow(.02, dt * 2.2)); if (Math.abs(c - ps) < .0002) ps = c; q = ps < .218 ? ps * 1.3761 : ps < .413 ? .30 + (ps - .218) * 1.0256 : ps < .631 ? .50 + (ps - .413) * .7110 : .655 + (ps - .631) * .9350;
         o = A; var ou = lim(t / 3.3, 0, 1), eo = 1 - Math.pow(1 - ou, 2.1), leve = 1 - Math.pow(1 - lim((t - .25) / 1.55, 0, 1), 3.2);
-        h = 10.6 + 7.15 * mix(ou * ou * (3 - 2 * ou), eo, .55); zoom = .11 * Math.pow(1 - lim(t / 3.6, 0, 1), 3); nd = (1 - leve) * (o.fs * 1.25);
-        if (q > .012) { var e = [[.012, 17.75], [.10, 18.15], [.22, 19.1], [.33, 21], [.655, 28.6], [.765, 30], [.87, 31], [1, 32]], i = 0; while (i < e.length - 2 && q > e[i + 1][0]) i++; h = Math.min(h, 17.75) + (mix(e[i][1], e[i + 1][1], lim((q - e[i][0]) / (e[i + 1][0] - e[i][0]), 0, 1)) - 17.75); }
+        h = 10.6 + (JOUR - 10.6) * mix(ou * ou * (3 - 2 * ou), eo, .55); zoom = .11 * Math.pow(1 - lim(t / 3.6, 0, 1), 3); nd = (1 - leve) * (o.fs * 1.25);
+        if (q > .012) { var e = [[.012, JOUR], [.075, 16.9], [.15, 18.3], [.22, 19.1], [.33, 21], [.655, 28.6], [.765, 30], [.87, 31], [1, 32]], i = 0; while (i < e.length - 2 && q > e[i + 1][0]) i++; h = Math.min(h, JOUR) + (mix(e[i][1], e[i + 1][1], lim((q - e[i][0]) / (e[i + 1][0] - e[i][0]), 0, 1)) - JOUR); }
         tilt = pas(.10, .36, q) * (1 - (large ? 1 : 1 - lim((H - 46 - o.d2) / (H * .46), 0, .7)) * pas(.655, .88, q));
         var couche = pas(.03, .30, q); nd += couche * (o.fs * 1.05 + o.mh * .34); nomV = 1 - pas(.285, .32, q);
         /* le soleil : de la droite du ciel jusqu'au creux du O */
-        var dock = [o.nx + (X[1] + .485) * o.fs, o.base - .375 * o.fs + nd], a = bez((t - .1) / 2.9), de = [W * (large ? .90 : .92), large ? H * .30 : o.base - o.fs * .35], cs = [W * .62, 2 * (menu.offsetHeight + o.fs * .165 + 8) - .5 * (de[1] + dock[1] - nd)];
+        var dock = [o.nx + (X[1] + .485) * o.fs, o.base - .375 * o.fs + nd], a = bez((t - .1) / 2.9) * mix(ARRET, 1, pas(.012, .09, q)), de = [W * (large ? .90 : .92), large ? H * .30 : o.base - o.fs * .35], cs = [W * .62, 2 * (menu.offsetHeight + o.fs * .165 + 8) - .5 * (de[1] + dock[1] - nd)];
         s = [(1 - a) * (1 - a) * de[0] + 2 * a * (1 - a) * cs[0] + a * a * dock[0], (1 - a) * (1 - a) * de[1] + 2 * a * (1 - a) * cs[1] + a * a * dock[1]];
         if (q > .66) { var au = pas(.72, .95, q); s = [W * (.16 + .06 * au), mix(o.my + o.mh * .75, H * .16, au)]; } else if (q > .34) s = [W * .30, -H * .2];
         var dam_x, der2 = lim((q - .27) / .47, 0, 1); dam = [mix(-.06, large ? 1.04 : .50, der2) * W, 0, 1, pas(.27, .33, q) * (1 - pas(.70, .76, q)) * (large ? 1 : 1 - pas(.30, .46, dam_x = mix(-.06, .50, der2)))];
