@@ -5,7 +5,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var lim = function (v, a, b) { return v < a ? a : v > b ? b : v; }, mix = function (a, b, t) { return a + (b - a) * t; };
   var pas = function (a, b, v) { v = lim((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
-  var base = $('script[src$="jour.js"]').getAttribute('src').replace('assets/jour.js', 'img/');
+  var base = $('script[src*="jour.js"]').getAttribute('src').replace(/assets\/jour\.js.*$/, 'img/');
   var lisse = matchMedia('(max-width:760px)');
 
   /* ---------- la palette de chaque heure ----------
